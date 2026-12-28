@@ -1,75 +1,26 @@
-# React + TypeScript + Vite
+Mini-boutique React
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Description
 
-Currently, two official plugins are available:
+Mini-boutique est une application web développée avec React et TypeScript. Elle permet d’afficher un catalogue de produits, de rechercher des produits, de filtrer par catégorie et de gérer un panier.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+Installation et lancement
 
-## React Compiler
+npm install
+npm run dev
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+Comparaison entre l’atelier 1 et l’atelier 2
 
-## Expanding the ESLint configuration
+1.Combien de fois écriviez-vous afficherPanier() ou afficherCatalogue() dans l’atelier 1 ? Et dans l’atelier 2 ?
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+Dans l’atelier 1, il fallait rappeler ces fonctions après les changements pour actualiser l’affichage. Dans l’atelier 2, React actualise automatiquement les composants grâce aux changements d’état. On n’a donc plus besoin d’appeler ces fonctions.
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+2.Quels fichiers sont identiques dans les deux ateliers ? Pourquoi ?
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+Les fichiers types.ts, catalogue.ts, outils.ts et panier.ts sont repris de l’atelier 1. Ils contiennent les types, les produits et les fonctions de calcul et de gestion du panier. Leur logique reste la même.
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+3.Citez un avantage de React que vous avez ressenti, et une difficulté.
 
-```
+Un avantage de React est la possibilité de séparer l’application en plusieurs composants réutilisables et de mettre à jour automatiquement l’affichage.
 
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
-
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
-```
+Une difficulté rencontrée a été de comprendre les composants, les props et la gestion des états.
